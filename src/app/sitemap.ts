@@ -67,6 +67,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/transcribe-webinar',
     '/text-to-speech-timestamps-explained',
     '/ai-voice-sounds-robotic',
+    '/guides/bengali-voiceover-for-youtube',
+    '/guides/kokoro-vs-edge',
+    '/guides/podcast-transcription',
     '/accessibility',
     '/accessibility/tts-vs-screen-reader',
     '/developers',
@@ -134,7 +137,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // `route.includes('to-')` used to sweep every guide into 0.9/weekly, which
     // over-signalled 30+ informational pages. Guides now sit at 0.6.
-    if (!isHome && !isExplainer && priority === 0.5 && route.includes('to-')) {
+    if (
+      !isHome &&
+      !isExplainer &&
+      priority === 0.5 &&
+      (route.includes('to-') || route.startsWith('/guides/'))
+    ) {
       priority = 0.6;
     }
 

@@ -66,6 +66,11 @@ const RECENTLY_UPDATED: Record<string, string> = {
   '/speech-to-text/transcription-accuracy-checklist': '2026-10-01',
   '/text-to-speech-timestamps-explained': '2026-10-01',
   '/ai-voice-sounds-robotic': '2026-10-01',
+
+  // Editorial guides added Nov 2026 (traffic push).
+  '/guides/bengali-voiceover-for-youtube': '2026-11-27',
+  '/guides/kokoro-vs-edge': '2026-11-27',
+  '/guides/podcast-transcription': '2026-11-27',
 };
 
 /** Legal and policy pages change rarely, so they carry an older stamp. */

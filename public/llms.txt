@@ -31,6 +31,9 @@ Each individual voice has a page at `/voices/{slug}` with specifications and sup
 - [MP3 vs WAV](https://konthora.dev.bd/formats/mp3-vs-wav)
 - [Kokoro (TTS model)](https://konthora.dev.bd/entity/kokoro)
 - [Whisper (transcription model)](https://konthora.dev.bd/entity/whisper)
+- [Bengali voiceover for YouTube](https://konthora.dev.bd/guides/bengali-voiceover-for-youtube)
+- [Kokoro vs Edge](https://konthora.dev.bd/guides/kokoro-vs-edge)
+- [Turn a podcast into show notes](https://konthora.dev.bd/guides/podcast-transcription)
 
 ## Transcription use cases
 

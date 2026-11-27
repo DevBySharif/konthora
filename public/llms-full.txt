@@ -109,6 +109,9 @@ Compact MP3 export for narration and sharing.
 - Subtitle formats: https://konthora.dev.bd/captions/subtitle-formats
 - MP3 vs WAV: https://konthora.dev.bd/formats/mp3-vs-wav
 - TTS vs screen readers: https://konthora.dev.bd/accessibility/tts-vs-screen-reader
+- Bengali voiceover for YouTube: https://konthora.dev.bd/guides/bengali-voiceover-for-youtube
+- Kokoro vs Edge: https://konthora.dev.bd/guides/kokoro-vs-edge
+- Turn a podcast into show notes: https://konthora.dev.bd/guides/podcast-transcription
 
 ## Voice directory
 
