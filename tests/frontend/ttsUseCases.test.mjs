@@ -164,6 +164,17 @@ test('the entity pages cross-link to both products', () => {
   );
 });
 
+test('the Kokoro entity page links to the Kokoro vs Edge guide', () => {
+  // GSC fix round: the guide links to /entity/kokoro, so the entity page
+  // should link back — a reader on the strongest Kokoro page is the reader
+  // choosing between the two engines.
+  const kokoro = read('src/app/entity/kokoro/page.tsx');
+  assert.ok(
+    kokoro.includes('"/guides/kokoro-vs-edge"'),
+    '/entity/kokoro never links the Kokoro vs Edge guide',
+  );
+});
+
 test('the sitemap uses per-route freshness rather than one date for the site', () => {
   // A single lastModified across 91 URLs spends the freshness signal: the date
   // carries no information about which content is actually current.

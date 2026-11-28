@@ -121,7 +121,7 @@ export const GUIDES: GuideContent[] = [
         id: 'publishing-transcripts',
         heading: 'Publishing the transcript',
         paragraphs: [
-          'For an audio show, put the transcript on your own site under a stable URL and link it from the episode description. Host it yourself rather than relying only on a platform page, since you want it indexed against your domain.',
+          'For an audio show, put the transcript on your own site under a stable URL and link it from the episode description. Host it yourself rather than relying only on a platform page, since you want it indexed against your domain. The [podcast transcription guide](/guides/podcast-transcription) walks through turning that transcript into show notes, chapter markers and captions.',
           'For a video show, the captions are the transcript. Upload the SRT to the platform and keep the file; the platform will also generate its own, and having yours means the timing is the timing you intended.',
           'Whichever you choose, export early. Results are held for 60 minutes, and a finished episode transcript that expires while you are writing the show notes is an afternoon you will not get back.',
         ],

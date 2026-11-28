@@ -71,7 +71,7 @@ export const GUIDES: GuideContent[] = [
     h1: 'Bengali Voiceover for YouTube, in Your Browser',
     title: 'Bengali Voiceover for YouTube: Free Bangla TTS | Konthora',
     description:
-      'Make a Bangla voiceover for YouTube with Konthora — free Bengali voices Nabanita, Pradeep, Bashkar and Tanishaa, MP3 or WAV download, 2,000 characters per job, no account needed.',
+      'Make a Bangla voiceover for YouTube with Konthora — free Bengali voices, MP3 or WAV download, 2,000 characters per job, no account.',
     lede:
       'A Bangla voiceover used to mean hiring a voice artist or recording yourself. Konthora’s four Bengali voices read a script in natural Bangladeshi and Indian Bengali, straight from the browser — paste the text, pick a voice, download the audio and drop it into your edit.',
     howToName: 'How to make a Bengali voiceover for a YouTube video',
@@ -175,9 +175,9 @@ export const GUIDES: GuideContent[] = [
     slug: 'guides/kokoro-vs-edge',
     label: 'Kokoro vs Edge',
     h1: 'Kokoro vs Edge: Which Voice Engine Should You Pick?',
-    title: 'Kokoro vs Edge Voices on Konthora: What Changes & When to Use Each | Konthora',
+    title: 'Kokoro vs Edge: Which Voice Engine to Use | Konthora',
     description:
-      'Konthora has 129 voices from two engines: 41 Kokoro voices and 88 Microsoft Edge voices. Compare availability, languages, accents and limits — and how to choose in 30 seconds.',
+      'Konthora has 129 voices from two engines: 41 Kokoro and 88 Edge. Compare availability, languages and limits — and how to choose.',
     lede:
       'Konthora’s 129 voices come from one of two engines: Kokoro, the open model that runs on Konthora’s own server, or Edge, Microsoft’s neural voices served while their endpoint is reachable. They sound similar, they cost the same — free — and they share the same limits. What differs is which languages they cover and whether they are there when you need them.',
     howToName: 'How to choose between Kokoro and Edge voices',
@@ -241,9 +241,9 @@ export const GUIDES: GuideContent[] = [
         id: 'what-the-engines-are',
         heading: 'What the two engines actually are',
         paragraphs: [
-          'Kokoro is an open-weight neural text-to-speech model — Kokoro-82M — that runs on Konthora’s own server. When you pick a Kokoro voice, the audio is synthesised right there, with no third party involved. That is why Kokoro is the default engine: it is the part of the product Konthora controls outright.',
+          'The [Kokoro model](/entity/kokoro) is an open-weight neural text-to-speech model — Kokoro-82M — that runs on Konthora’s own server. When you pick a Kokoro voice, the audio is synthesised right there, with no third party involved. That is why Kokoro is the default engine: it is the part of the product Konthora controls outright.',
           'Edge is the other side of the same coin: Microsoft’s neural voices, the same family that reads text aloud in the Edge browser. Konthora serves 88 of them as a second engine while Microsoft’s endpoint is reachable. They are not hosted by Konthora, which is the single most important fact about them — everything else in this guide follows from it.',
-          'Both engines produce the same kind of audio — natural-sounding neural speech, downloadable as MP3 or WAV — and both are free with no account. Together, the two engines are Konthora’s 129 voices: 41 from Kokoro, 88 from Edge. The choice between them is not about quality in the abstract. It is about which languages you need and how much you care about the voices being there at the exact minute you open the workspace.',
+          'Both engines produce the same kind of audio — natural-sounding neural speech, downloadable as MP3 or WAV — and both are free with no account. Together, the two engines are Konthora’s [129 voices](/voices): 41 from Kokoro, 88 from Edge. The choice between them is not about quality in the abstract. It is about which languages you need and how much you care about the voices being there at the exact minute you open the workspace.',
         ],
       },
       {
@@ -270,7 +270,7 @@ export const GUIDES: GuideContent[] = [
         paragraphs: [
           'Every so often, an Edge voice fails mid-synthesis or vanishes from the picker. This is the known failure mode of a second engine that depends on a remote endpoint: the connection from the server to Microsoft drops, a synthesis times out, or the voice list comes back empty for a few minutes. The voices are not deleted — they are unreachable, and they come back when the connection recovers.',
           'The practical effect is small if you know it is coming. A failed job costs one of your 30 hourly generations, so do not hammer the generate button — wait a minute and retry, or switch the part to a Kokoro voice and keep going. Dialogue jobs retry automatically, and a part that fails can be regenerated on its own.',
-          'The one case where it genuinely bites is Bengali, because there is no Kokoro fallback. If you are working on a Bangla voiceover and the Edge voices disappear, the only move is to wait. Generate Bangla voiceovers a day ahead of the deadline, not an hour ahead, and keep the downloaded files.',
+          'The one case where it genuinely bites is Bengali, because there is no Kokoro fallback. If you are working on a Bangla voiceover and the Edge voices disappear from the [Bengali workspace](/text-to-speech/bengali), the only move is to wait. Generate Bangla voiceovers a day ahead of the deadline, not an hour ahead, and keep the downloaded files.',
         ],
       },
     ],
@@ -311,9 +311,9 @@ export const GUIDES: GuideContent[] = [
     slug: 'guides/podcast-transcription',
     label: 'Podcast Transcription',
     h1: 'Turn a Podcast Episode into Show Notes, Chapters and Captions',
-    title: 'Podcast to Show Notes: Transcribe Episodes into Chapters & Captions | Konthora',
+    title: 'Podcast Transcription: Show Notes & Chapters | Konthora',
     description:
-      'Turn a podcast episode into searchable show notes, chapter markers and captions with Konthora — split long episodes into 10-minute parts, export TXT, SRT, VTT or JSON, free with no account.',
+      'Turn a podcast episode into searchable show notes, chapters and captions — split long episodes into 10-minute parts, export TXT, SRT, VTT or JSON.',
     lede:
       'A finished episode is worth more than its audio. The same recording can become searchable show notes, chapter markers, captioned clips and a week of social posts — but only if you can read it. This guide covers the whole path from a finished episode file to published show notes, including the one limit every podcaster hits: ten minutes per file.',
     howToName: 'How to turn a podcast episode into show notes and captions',

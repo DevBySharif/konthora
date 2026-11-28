@@ -355,6 +355,13 @@ export default function KokoroEntityPage() {
                   <Volume2 className="h-4 w-4" aria-hidden="true" />
                   Narration for audiobooks
                 </Link>
+                <Link
+                  href="/guides/kokoro-vs-edge"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground shadow-lg hover:bg-secondary/40 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Volume2 className="h-4 w-4" aria-hidden="true" />
+                  Kokoro vs Edge, compared
+                </Link>
               </div>
             </section>
 

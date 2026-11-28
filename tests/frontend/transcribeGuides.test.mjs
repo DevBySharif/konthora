@@ -217,6 +217,7 @@ test('internal links inside guide copy point at real routes', () => {
     'transcribe-video',
     'transcribe-voice-memo',
     'transcribe-webinar',
+    'guides/podcast-transcription',
   ]);
 
   for (const guide of GUIDES) {
@@ -240,6 +241,19 @@ test('CTA targets exist as routes', () => {
       `${guide.slug} CTA points at ${guide.ctaHref}, which has no page`,
     );
   }
+});
+
+test('transcribe-podcast links back to the podcast transcription guide', () => {
+  // GSC fix round: the new /guides/podcast-transcription guide points at
+  // /transcribe-podcast via `related`, but the transcribe page never points
+  // back — a reader on the mechanics page never finds the show-notes guide.
+  const podcast = GUIDES.find((g) => g.slug === 'transcribe-podcast');
+  const body = podcast.sections.flatMap((s) => s.paragraphs).join(' ');
+  assert.match(
+    body,
+    /\[([^\]]+)\]\(\/guides\/podcast-transcription\)/u,
+    'transcribe-podcast never links the podcast transcription guide',
+  );
 });
 
 test('internal navigation never hangs a ?voice= query off a language page', () => {

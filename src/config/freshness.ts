@@ -27,7 +27,7 @@ const RECENTLY_UPDATED: Record<string, string> = {
   '/text-to-speech': '2026-11-14',
   '/text-to-speech/spanish': '2026-11-14',
   '/text-to-speech/hindi': '2026-11-14',
-  '/text-to-speech/bengali': '2026-11-14',
+  '/text-to-speech/bengali': '2026-11-27',
   '/text-to-speech/french': '2026-11-14',
   '/text-to-speech/italian': '2026-11-14',
   '/text-to-speech/portuguese': '2026-11-14',
@@ -39,7 +39,7 @@ const RECENTLY_UPDATED: Record<string, string> = {
   '/accessibility/tts-vs-screen-reader': '2026-11-14',
 
   // Rewritten as genuinely distinct pages rather than template clones.
-  '/transcribe-podcast': '2026-10-01',
+  '/transcribe-podcast': '2026-11-27',
   '/transcribe-interview': '2026-10-01',
   '/transcribe-meeting': '2026-10-01',
   '/transcribe-lecture': '2026-10-01',

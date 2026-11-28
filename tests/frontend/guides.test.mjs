@@ -215,6 +215,7 @@ test('internal links inside guide copy point at real routes', () => {
     'speech-to-text',
     'text-to-speech',
     'text-to-speech/bengali',
+    'entity/kokoro',
     'formats',
     'voices',
     'transcribe-podcast',
@@ -247,6 +248,34 @@ test('internal links inside guide copy point at real routes', () => {
       );
     }
   }
+});
+
+test('the Kokoro vs Edge guide links to the voice catalogue, the Kokoro entity page and the Bengali workspace', () => {
+  // GSC fix round: the guide compared the two engines without linking to
+  // the catalogue it counts, the entity page that explains Kokoro, or the
+  // one language that exists only on Edge.
+  const guide = getGuide('guides/kokoro-vs-edge');
+  const all = [
+    ...guide.sections.flatMap((s) => s.paragraphs),
+    ...guide.steps.map((s) => s.body),
+  ].join(' ');
+  assert.match(all, /\[129 voices\]\(\/voices\)/u, 'kokoro-vs-edge never links the /voices catalogue');
+  assert.match(all, /\]\(\/entity\/kokoro\)/u, 'kokoro-vs-edge never links the /entity/kokoro page');
+  assert.match(
+    all,
+    /\]\(\/text-to-speech\/bengali\)/u,
+    'kokoro-vs-edge never links the Bengali workspace where Edge-only Bengali bites',
+  );
+});
+
+test('the voice catalogue index links to the Kokoro vs Edge guide', () => {
+  // The guide links to /voices, so the catalogue should link back: a reader
+  // browsing 129 voices is exactly the reader choosing between engines.
+  const voices = read('src/app/voices/page.tsx');
+  assert.ok(
+    voices.includes('"/guides/kokoro-vs-edge"'),
+    '/voices never links the Kokoro vs Edge guide',
+  );
 });
 
 test('CTA targets exist as routes', () => {

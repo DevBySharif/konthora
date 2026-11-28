@@ -73,6 +73,16 @@ export default function BengaliTtsPage() {
       answer:
         'Bengali voices run on Microsoft neural voices (the Edge engine), while the English voices use the open Kokoro engine. If Edge is temporarily unreachable, the Bengali voices disappear from the picker until it recovers — the Kokoro voices always stay available.',
     },
+    {
+      question: 'Can I use the Bengali voiceover in a YouTube video?',
+      answer:
+        'Yes. That is what the voiceover is for: generate the audio, download the MP3 or WAV, and use it in your edit like any other voiceover track. There is no account and no watermark on the audio.',
+    },
+    {
+      question: 'What should I do with a script longer than 2,000 characters?',
+      answer:
+        'Split the script at sentence ends, keep the same voice and speed for every part, and join the MP3s in your editor. A five-minute voiceover is several jobs, and a part that ends mid-sentence produces a voiceover that rushes the join.',
+    },
   ];
 
   const faqSchema = {
@@ -181,6 +191,62 @@ export default function BengaliTtsPage() {
         steps={steps}
       />
 
+      {/* ── Meet the Bengali voices ── */}
+      <Section aria-labelledby="bengali-voices-heading">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl" id="bengali-voices-heading">
+              Meet the Bengali voices
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Two voices speak Bangladeshi Bengali, two speak Indian Bengali — pick the one that matches your audience, not just the one you like most. All four are marked as recommended in the voice picker.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: '/voices/bn-bd-nabanitaneural', label: 'Nabanita', meta: 'Female · Bangladesh', description: 'The female Bangladeshi voice most creators reach for first, for YouTube narration and audiobooks.' },
+              { href: '/voices/bn-bd-pradeepneural', label: 'Pradeep', meta: 'Male · Bangladesh', description: 'The male counterpart to Nabanita for Bangladeshi Bengali narration and news-style reads.' },
+              { href: '/voices/bn-in-bashkarneural', label: 'Bashkar', meta: 'Male · India', description: 'Indian Bengali for audiences in West Bengal rather than Bangladesh.' },
+              { href: '/voices/bn-in-tanishaaneural', label: 'Tanishaa', meta: 'Female · India', description: 'The female Indian Bengali voice for West Bengal audiences.' },
+            ].map((v) => (
+              <Link key={v.href} href={v.href} className="group rounded-2xl border border-border/70 bg-card p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/25">
+                <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">{v.label}</h3>
+                <p className="mt-1 text-sm font-medium text-primary">{v.meta}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{v.description}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Hear the voice
+                  <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4-4 4M21 12H3" />
+                  </svg>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* ── Writing a script that sounds natural ── */}
+      <Section aria-labelledby="writing-bangla-heading">
+        <Container>
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl" id="writing-bangla-heading">
+              Writing a script that sounds natural
+            </h2>
+            <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
+              <p>
+                Paste the text in Bangla script, not Banglish. The voices read full বাংলা — conjuncts, chandrabindu and vowel signs included — so convert a Roman-letter draft to Bangla script first. Any Bangla keyboard or transliteration tool converts it in seconds.
+              </p>
+              <p>
+                Write short sentences, with one idea in each. Long sentences with three commas in them read fine on a page and fall apart when spoken, because the voice has to decide where to breathe and usually guesses wrong. Read the script aloud yourself before you paste it in — anything that trips you will trip the voice too.
+              </p>
+              <p>
+                Check numbers, dates and English loanwords by listening. A year, a price in taka, or a brand name inside a Bangla sentence can come out differently from what you expect, so generate one line first and rewrite the line if it sounds wrong. The 2,000-character limit helps here: a short part is easy to regenerate.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       <InfoSection
         id="use-cases"
         eyebrow="Who it is for"
@@ -204,6 +270,11 @@ export default function BengaliTtsPage() {
             href: '/text-to-speech',
             label: 'All languages',
             description: 'Switch between English, Bengali, Spanish, Portuguese, French, Italian, and Hindi voices.',
+          },
+          {
+            href: '/guides/bengali-voiceover-for-youtube',
+            label: 'Bengali voiceover for YouTube',
+            description: 'A five-step guide to turning a Bangla script into a finished YouTube voiceover, including which voice fits your audience.',
           },
         ]}
       />
