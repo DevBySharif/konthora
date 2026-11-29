@@ -120,6 +120,15 @@ export const GUIDES: GuideContent[] = [
         ],
       },
       {
+        id: 'bangla-sample-script',
+        heading: 'A Bangla script to try first',
+        paragraphs: [
+          'Before you write your own script, hear what a finished one sounds like. Paste this opening into the [Bengali workspace](/text-to-speech/bengali), generate it with Nabanita at 1.0×, and listen to the whole part before you touch a setting — it shows what short sentences and a conversational opening do for a voiceover.',
+          'আজকের ভিডিওতে আমরা জানব, ঘরে বসে কীভাবে বাংলায় ভয়েসওভার বানানো যায়। কোনো মাইক লাগবে না, কোনো স্টুডিও লাগবে না — শুধু আপনার স্ক্রিপ্টটা লাগবে। চলুন, শুরু করা যাক।',
+          'If a line sounds rushed, split it in two rather than slowing the whole part down. The voice breathes at sentence ends, so shorter sentences are the speed control that actually works.',
+        ],
+      },
+      {
         id: 'when-bengali-voices-disappear',
         heading: 'When the Bengali voices disappear from the picker',
         paragraphs: [

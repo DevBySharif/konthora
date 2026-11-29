@@ -2,8 +2,8 @@
 
 > Expanded companion to [llms.txt](/llms.txt). Contains the complete voice
 > catalogue, format details, limits, and per-language breakdowns.
-> Konthora is a free browser-based AI audio studio: text-to-speech with 41
-> neural voices across 6 languages, plus audio/video transcription with
+> Konthora is a free browser-based AI audio studio with 129 neural voices
+> across 7 languages (41 Kokoro, 88 Edge), plus audio/video transcription with
 > sentence, paragraph, or word-level timestamps.
 
 ## Core facts
@@ -21,51 +21,175 @@
 | Transcription language | English |
 | Transcription timestamp modes | sentence, paragraph, word |
 | Accepted upload formats | MP3, WAV, M4A, AAC, MP4, WebM, MOV |
-| Voices | 41 total across 6 languages |
+| Voices | 129 total across 7 languages (41 Kokoro, 88 Edge) |
+| Rate limits | 30 TTS jobs/hour, 15 transcription jobs/hour |
 | Retention | Scripts wiped after synthesis; uploads and transcripts deleted after 60 minutes |
 
-## Voice catalogue (41)
+## Voice catalogue (129)
 
 Voice IDs are stable and usable directly in the workspace. Recommended voices
-are the default pick for their language.
+are the default pick for their language. Kokoro is the default engine; Edge
+voices are served through Microsoft's endpoint, so they are unavailable when
+that endpoint is unreachable.
 
-### English (28)
+### English (45) — 28 Kokoro, 17 Edge
 
-American English (14): af_heart (Heart, female, recommended), af_alloy (Alloy,
-female), af_aoede (Aoede, female), af_nicole (Nicole, female), af_nova (Nova,
-female), af_river (River, female), af_sarah (Sarah, female), af_sky (Sky,
-female), am_adam (Adam, male, recommended), am_echo (Echo, male), am_eric (Eric,
-male), am_fenrir (Fenrir, male), am_liam (Liam, male), am_onyx (Onyx, male),
+American English (Kokoro, 20): af_heart (Heart, female, recommended),
+am_adam (Adam, male, recommended), af_nicole (Nicole, female),
+af_bella (Bella, female), af_nova (Nova, female), am_michael (Michael, male),
+af_alloy (Alloy, female), af_aoede (Aoede, female), af_jessica (Jessica, female),
+af_kore (Kore, female), af_river (River, female), af_sarah (Sarah, female),
+af_sky (Sky, female), am_echo (Echo, male), am_eric (Eric, male),
+am_fenrir (Fenrir, male), am_liam (Liam, male), am_onyx (Onyx, male),
 am_puck (Puck, male), am_santa (Santa, male).
 
-British English (5): bf_emma (Emma, female, recommended), bf_alice (Alice,
-female), bf_isabella (Isabella, female), bf_lily (Lily, female), bm_lewis
-(Lewis, male, recommended).
+British English (Kokoro, 8): bf_emma (Emma, female, recommended),
+bm_lewis (Lewis, male, recommended), bm_george (George, male),
+bf_isabella (Isabella, female), bf_alice (Alice, female), bf_lily (Lily, female),
+bm_daniel (Daniel, male), bm_fable (Fable, male).
 
-### Spanish (3)
+English (United States) (Edge, 17): en-US-AvaNeural (Ava, female),
+en-US-AndrewNeural (Andrew, male, recommended), en-US-EmmaNeural (Emma, female),
+en-US-BrianNeural (Brian, male), en-US-AnaNeural (Ana, female),
+en-US-AndrewMultilingualNeural (Andrew Multilingual, male),
+en-US-AriaNeural (Aria, female, recommended),
+en-US-AvaMultilingualNeural (Ava Multilingual, female),
+en-US-BrianMultilingualNeural (Brian Multilingual, male),
+en-US-ChristopherNeural (Christopher, male),
+en-US-EmmaMultilingualNeural (Emma Multilingual, female),
+en-US-EricNeural (Eric, male), en-US-GuyNeural (Guy, male),
+en-US-JennyNeural (Jenny, female), en-US-MichelleNeural (Michelle, female),
+en-US-RogerNeural (Roger, male), en-US-SteffanNeural (Steffan, male).
 
-ef_dora (Dora, female), em_alex (Alex, male), em_santa (Santa, male).
+### Bengali (4) — 0 Kokoro, 4 Edge
 
-### Portuguese, Brazilian (3)
+Bangla (Bangladesh) (Edge, 2): bn-BD-NabanitaNeural (Nabanita, female, recommended),
+bn-BD-PradeepNeural (Pradeep, male, recommended).
 
-pf_dora (Dora, female), pm_alex (Alex, male), pm_santa (Santa, male).
+Bengali (India) (Edge, 2): bn-IN-BashkarNeural (Bashkar, male, recommended),
+bn-IN-TanishaaNeural (Tanishaa, female, recommended).
 
-### Hindi (4)
+Bengali has no Kokoro voice — all four Bengali voices are Edge.
+Entry point: https://konthora.dev.bd/text-to-speech/bengali.
 
-hf_alpha (Alpha, female), hf_beta (Beta, female), hm_omega (Omega, male),
-hm_psi (Psi, male).
+### Spanish (48) — 3 Kokoro, 45 Edge
 
-### French (1)
+Spanish (Kokoro, 3): ef_dora (Dora, female), em_alex (Alex, male),
+em_santa (Santa, male).
 
-ff_siwis (Siwis, female) — the only native French voice.
+Spanish (Argentina) (Edge, 2): es-AR-ElenaNeural (Elena, female),
+es-AR-TomasNeural (Tomas, male).
 
-### Italian (2)
+Spanish (Bolivia) (Edge, 2): es-BO-MarceloNeural (Marcelo, male),
+es-BO-SofiaNeural (Sofia, female).
 
-if_sara (Sara, female), im_nicola (Nicola, male).
+Spanish (Chile) (Edge, 2): es-CL-CatalinaNeural (Catalina, female),
+es-CL-LorenzoNeural (Lorenzo, male).
 
-Per-voice detail pages live at `https://konthora.dev.bd/voices/{voice-id}` where
-`{voice-id}` is the ID with the underscore replaced by a hyphen, for example
-`af_heart` -> https://konthora.dev.bd/voices/af-heart.
+Spanish (Colombia) (Edge, 2): es-CO-GonzaloNeural (Gonzalo, male),
+es-CO-SalomeNeural (Salome, female).
+
+Spanish (Costa Rica) (Edge, 2): es-CR-JuanNeural (Juan, male),
+es-CR-MariaNeural (Maria, female).
+
+Spanish (Cuba) (Edge, 2): es-CU-BelkysNeural (Belkys, female),
+es-CU-ManuelNeural (Manuel, male).
+
+Spanish (Dominican Republic) (Edge, 2): es-DO-EmilioNeural (Emilio, male),
+es-DO-RamonaNeural (Ramona, female).
+
+Spanish (Ecuador) (Edge, 2): es-EC-AndreaNeural (Andrea, female),
+es-EC-LuisNeural (Luis, male).
+
+Spanish (El Salvador) (Edge, 2): es-SV-LorenaNeural (Lorena, female),
+es-SV-RodrigoNeural (Rodrigo, male).
+
+Spanish (Equatorial Guinea) (Edge, 2): es-GQ-JavierNeural (Javier, male),
+es-GQ-TeresaNeural (Teresa, female).
+
+Spanish (Guatemala) (Edge, 2): es-GT-AndresNeural (Andres, male),
+es-GT-MartaNeural (Marta, female).
+
+Spanish (Honduras) (Edge, 2): es-HN-CarlosNeural (Carlos, male),
+es-HN-KarlaNeural (Karla, female).
+
+Spanish (Mexico) (Edge, 2): es-MX-DaliaNeural (Dalia, female),
+es-MX-JorgeNeural (Jorge, male).
+
+Spanish (Nicaragua) (Edge, 2): es-NI-FedericoNeural (Federico, male),
+es-NI-YolandaNeural (Yolanda, female).
+
+Spanish (Panama) (Edge, 2): es-PA-MargaritaNeural (Margarita, female),
+es-PA-RobertoNeural (Roberto, male).
+
+Spanish (Paraguay) (Edge, 2): es-PY-MarioNeural (Mario, male),
+es-PY-TaniaNeural (Tania, female).
+
+Spanish (Peru) (Edge, 2): es-PE-AlexNeural (Alex, male),
+es-PE-CamilaNeural (Camila, female).
+
+Spanish (Puerto Rico) (Edge, 2): es-PR-KarinaNeural (Karina, female),
+es-PR-VictorNeural (Victor, male).
+
+Spanish (Spain) (Edge, 3): es-ES-XimenaNeural (Ximena, female),
+es-ES-AlvaroNeural (Alvaro, male), es-ES-ElviraNeural (Elvira, female).
+
+Spanish (United States) (Edge, 2): es-US-AlonsoNeural (Alonso, male),
+es-US-PalomaNeural (Paloma, female).
+
+Spanish (Uruguay) (Edge, 2): es-UY-MateoNeural (Mateo, male),
+es-UY-ValentinaNeural (Valentina, female).
+
+Spanish (Venezuela) (Edge, 2): es-VE-PaolaNeural (Paola, female),
+es-VE-SebastianNeural (Sebastian, male).
+
+### French (14) — 1 Kokoro, 13 Edge
+
+French (Kokoro, 1): ff_siwis (Siwis, female).
+
+French (Belgium) (Edge, 2): fr-BE-CharlineNeural (Charline, female),
+fr-BE-GerardNeural (Gerard, male).
+
+French (Canada) (Edge, 4): fr-CA-ThierryNeural (Thierry, male),
+fr-CA-AntoineNeural (Antoine, male), fr-CA-JeanNeural (Jean, male),
+fr-CA-SylvieNeural (Sylvie, female).
+
+French (France) (Edge, 5): fr-FR-VivienneMultilingualNeural (Vivienne, female),
+fr-FR-RemyMultilingualNeural (Remy, male), fr-FR-DeniseNeural (Denise, female),
+fr-FR-EloiseNeural (Eloise, female), fr-FR-HenriNeural (Henri, male).
+
+French (Switzerland) (Edge, 2): fr-CH-ArianeNeural (Ariane, female),
+fr-CH-FabriceNeural (Fabrice, male).
+
+### Hindi (6) — 4 Kokoro, 2 Edge
+
+Hindi (Kokoro, 4): hf_alpha (Alpha, female), hm_omega (Omega, male),
+hf_beta (Beta, female), hm_psi (Psi, male).
+
+Hindi (India) (Edge, 2): hi-IN-MadhurNeural (Madhur, male, recommended),
+hi-IN-SwaraNeural (Swara, female, recommended).
+
+### Italian (6) — 2 Kokoro, 4 Edge
+
+Italian (Kokoro, 2): if_sara (Sara, female), im_nicola (Nicola, male).
+
+Italian (Italy) (Edge, 4): it-IT-GiuseppeMultilingualNeural (Giuseppe Multilingual, male),
+it-IT-DiegoNeural (Diego, male), it-IT-ElsaNeural (Elsa, female),
+it-IT-IsabellaNeural (Isabella, female).
+
+### Portuguese (6) — 3 Kokoro, 3 Edge
+
+Portuguese (Kokoro, 3): pm_alex (Alex, male), pf_dora (Dora, female),
+pm_santa (Santa, male).
+
+Portuguese (Brazil) (Edge, 3): pt-BR-ThalitaMultilingualNeural (Thalita Multilingual, female),
+pt-BR-AntonioNeural (Antonio, male), pt-BR-FranciscaNeural (Francisca, female).
+
+Per-voice detail pages live at `https://konthora.dev.bd/voices/{slug}`.
+Kokoro slugs replace the underscore with a hyphen, for example
+`af_heart` -> https://konthora.dev.bd/voices/af-heart. Edge slugs are the
+lowercased voice id, for example `bn-BD-NabanitaNeural` ->
+https://konthora.dev.bd/voices/bn-bd-nabanitaneural.
 
 ## Tools
 
@@ -78,7 +202,7 @@ Per-voice detail pages live at `https://konthora.dev.bd/voices/{voice-id}` where
 4. Generate, then download as MP3 or WAV.
 
 Language-specific entry points: `/text-to-speech/spanish`, `/hindi`,
-`/french`, `/italian`, `/portuguese`.
+`/french`, `/italian`, `/portuguese`, `/bengali`.
 
 ### Audio to Text — https://konthora.dev.bd/audio-to-text
 
@@ -99,6 +223,9 @@ Compact MP3 export for narration and sharing.
   https://konthora.dev.bd/entity/kokoro
 - Whisper (faster-whisper `small.en`, CPU int8) — the transcription model:
   https://konthora.dev.bd/entity/whisper
+- Edge (Microsoft neural voices) — the second TTS engine, behind 88 voices
+  including all four Bengali voices:
+  https://konthora.dev.bd/guides/kokoro-vs-edge
 
 ## Reference guides
 

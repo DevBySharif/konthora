@@ -80,6 +80,36 @@ function getLanguageLabel(language: string): string {
 }
 
 /**
+ * Demo text in the reader's language, per voice page.
+ *
+ * VERBATIM copy of SAMPLE_TEXTS in src/components/tools/TtsWorkspace.tsx
+ * (the workspace sample button and language switcher use the same entries,
+ * so a voice page's sample is exactly the text the studio loads for that
+ * language). Kept in sync by tests/frontend/voiceDifferentiation.test.mjs.
+ * It lives here rather than in the workspace because the voice page is a
+ * server component and this file is the catalogue's single source of truth.
+ * Follow-up: dedupe into one shared module both files import.
+ */
+export const VOICE_SAMPLE_TEXTS: Record<string, string> = {
+  'en-US':
+    'Welcome to Konthora. Experience fast, natural-sounding AI text-to-speech directly in your browser. Simply enter your text, choose a voice, adjust the playback speed, and generate high-quality speech in seconds. Explore different voices and accents to find the perfect sound for your content.',
+  'hi-IN':
+    'कंठोरा में आपका स्वागत है। अपने ब्राउज़र में ही तेज़ और प्राकृतिक AI टेक्स्ट-टू-स्पीच का अनुभव करें। बस अपना टेक्स्ट लिखें, आवाज़ चुनें, गति तय करें और कुछ ही सेकंड में उच्च गुणवत्ता वाली स्पीच तैयार करें। अलग-अलग आवाज़ों और लहजों को आज़माकर अपने कंटेंट के लिए सबसे उपयुक्त आवाज़ खोजें।',
+  es: 'Bienvenido a Konthora. Disfruta de una conversión de texto a voz con IA rápida y natural directamente en tu navegador. Solo escribe tu texto, elige una voz, ajusta la velocidad y genera voz de alta calidad en segundos. Explora distintas voces y acentos para encontrar el sonido perfecto para tu contenido.',
+  'fr-FR':
+    'Bienvenue sur Konthora. Découvrez la synthèse vocale IA rapide et naturelle directement dans votre navigateur. Saisissez votre texte, choisissez une voix, réglez la vitesse et générez une voix de haute qualité en quelques secondes. Explorez les différentes voix et accents pour trouver le son idéal pour votre contenu.',
+  it: 'Benvenuto su Konthora. Prova la sintesi vocale AI veloce e naturale direttamente nel tuo browser. Inserisci il testo, scegli una voce, regola la velocità e genera un audio di alta qualità in pochi secondi. Esplora voci e accenti diversi per trovare il suono perfetto per i tuoi contenuti.',
+  'pt-BR':
+    'Bem-vindo ao Konthora. Experimente a conversão de texto em fala com IA rápida e natural diretamente no seu navegador. Basta digitar o texto, escolher uma voz, ajustar a velocidade e gerar fala de alta qualidade em segundos. Explore diferentes vozes e sotaques para encontrar o som perfeito para o seu conteúdo.',
+  'bn-BD':
+    'কণ্ঠরায় স্বাগতম। ব্রাউজারেই দ্রুত ও প্রাকৃতিক শোনানো AI টেক্সট টু স্পিচ ব্যবহার করে দেখুন। শুধু আপনার লেখাটি দিন, একটি ভয়েস বেছে নিন, গতি ঠিক করুন, আর কয়েক সেকেন্ডেই উচ্চমানের স্পিচ তৈরি করুন। নানা ভয়েস ও অ্যাকসেন্ট ঘুরে দেখে আপনার কনটেন্টের জন্য পারফেক্ট সাউন্ডটি খুঁজে নিন।',
+};
+
+export function getVoiceSampleText(voice: VoicePageConfig): string {
+  return VOICE_SAMPLE_TEXTS[voice.language] ?? VOICE_SAMPLE_TEXTS['en-US'];
+}
+
+/**
  * Hard ceiling on generated `<title>` and `description` lengths.
  *
  * Google truncates SERP titles around 580px and descriptions around 920px.
@@ -796,15 +826,15 @@ export const VOICE_PAGE_CONFIGS: VoicePageConfig[] = [
     minimumSpeed: 0.75,
     maximumSpeed: 1.25,
   }, {
-    intro: 'Eric is a male American English voice in the Konthora catalogue, part of the full American English set. It reads English at speeds from 0.75× to 1.25× with a default of 1.0× and is available as a non-recommended male voice.',
+    intro: 'Eric is a male American English voice from the Kokoro engine in the Konthora catalogue. It reads US English at a default speed of 1.0× (range 0.75×–1.25×) and is the Kokoro male voice to compare against the Edge Eric when you want to hear how the two engines handle the same American English script.',
     useCases: [
-      'Male narration for US English videos, ads, and presentations.',
-      'E-learning and corporate training audio for English audiences.',
-      'Reading scripts aloud to verify tone and timing.',
+      'Male US narration for videos, ads, and presentations from the Kokoro engine.',
+      'Long-form drafts for podcasts and audiobooks in American English.',
+      'Reading scripts aloud to verify tone and timing before the final recording.',
     ],
     related: ['am_echo', 'af_heart', 'am_michael'],
     faqs: [
-      { question: 'Is Eric an American English voice?', answer: 'Yes. Eric is a male voice speaking American English (en-US).' },
+      { question: 'Is Eric an American English voice?', answer: 'Yes. Eric is a male voice speaking American English (en-US), from the Kokoro engine.' },
       { question: 'Is Eric recommended?', answer: 'No. Eric is part of the American English set and is not flagged as recommended.' },
       { question: 'What is Eric\'s speed range?', answer: 'Eric supports speech from 0.75× to 1.25×, with a default of 1.0×.' },
     ],
@@ -844,11 +874,11 @@ export const VOICE_PAGE_CONFIGS: VoicePageConfig[] = [
     minimumSpeed: 0.75,
     maximumSpeed: 1.25,
   }, {
-    intro: 'Liam is a male American English voice in the Konthora catalogue, part of the full American English set. It reads standard US English at a default speed of 1.0× (range 0.75×–1.25×) and is available as a non-recommended male voice.',
+    intro: 'Liam is a male American English voice from the Kokoro engine, part of the full American English set in the Konthora catalogue. It reads standard US English at a default speed of 1.0× (range 0.75×–1.25×) and is available as a non-recommended male voice for a second US narrator or for comparing male voices before committing.',
     useCases: [
-      'US male narration for video, ad, and social content.',
+      'Second US male narrator for video series, interviews, and multi-voice projects.',
       'E-learning and training audio for English-speaking audiences.',
-      'Reviewing English scripts through natural voice playback.',
+      'Reviewing English scripts through natural voice playback before production.',
     ],
     related: ['am_fenrir', 'am_echo', 'af_heart'],
     faqs: [
@@ -1012,11 +1042,11 @@ export const VOICE_PAGE_CONFIGS: VoicePageConfig[] = [
     minimumSpeed: 0.75,
     maximumSpeed: 1.25,
   }, {
-    intro: 'Daniel is a male British English voice in the Konthora catalogue, one of the full British English voices. It reads UK English at a default speed of 1.0× (range 0.75×–1.25×) and is available as a non-recommended male voice.',
+    intro: 'Daniel is a male British English voice from the Kokoro engine in the Konthora catalogue. It reads UK English at a default speed of 1.0× (range 0.75×–1.25×) and is the non-recommended male option alongside the recommended Lewis — the second British male voice when Lewis is already used as the first narrator or a series needs two UK male voices.',
     useCases: [
-      'British male narration for video, ad, and podcast content.',
-      'E-learning and corporate training audio for UK audiences.',
-      'Second male narrator for a UK-accented series.',
+      'British male narration for video, podcast, and documentary content.',
+      'Audiobook and long-form narration drafts in British English.',
+      'Second male narrator for a UK-accented series that already uses Lewis.',
     ],
     related: ['bm_lewis', 'bm_fable', 'bf_emma'],
     faqs: [
@@ -1205,16 +1235,16 @@ export const VOICE_PAGE_CONFIGS: VoicePageConfig[] = [
     maximumSpeed: 1.25,
     engine: 'edge',
   }, {
-    intro: 'Nabanita is a female Bangla (Bangladesh) voice in the Konthora catalogue, served by the Edge engine, and is marked as recommended in the voice picker. It reads Bengali at a default speed of 1.0× (range 0.75×–1.25×).',
+    intro: 'Nabanita is the default Bengali voice in the Konthora text-to-speech workspace: a female voice with a Bangla (Bangladesh) accent, marked as recommended in the voice picker. It reads Bengali at a default speed of 1.0× (range 0.75×–1.25×) and is the first Bengali voice most people try, because the workspace pre-selects it for Bengali text.',
     useCases: [
-      'Bengali narration for videos, ads, and short-form social content.',
-      'Bengali e-learning lessons, course narration, and corporate training audio.',
-      'Reading Bengali scripts aloud to check pronunciation and pacing before sharing.',
+      'Bengali voiceovers for YouTube videos, explainers, and short-form social content.',
+      'Bangla narration for e-learning lessons, audiobooks, and corporate training audio.',
+      'Reading Bengali scripts aloud to check pronunciation and pacing before publishing.',
     ],
     related: ['bn-BD-PradeepNeural', 'bn-IN-BashkarNeural', 'bn-IN-TanishaaNeural'],
     faqs: [
-      { question: 'Is Nabanita a female Bengali voice?', answer: 'Yes. Nabanita is a female voice with a Bangla (Bangladesh) accent.' },
-      { question: 'Is Nabanita recommended in Konthora?', answer: 'Yes. Nabanita is flagged as recommended in the Konthora voice catalogue.' },
+      { question: 'Is Nabanita a female Bengali voice?', answer: 'Yes. Nabanita is a female voice with a Bangla (Bangladesh) accent, and the default Bengali voice in the workspace.' },
+      { question: 'Why is Nabanita the default Bengali voice?', answer: 'Nabanita is set as the default Bengali voice in the workspace and is flagged as recommended in the voice picker, so Bengali text opens with Nabanita pre-selected.' },
       { question: 'What speed settings does Nabanita support?', answer: 'Nabanita supports speech from 0.75× to 1.25×, with a default of 1.0×.' },
     ],
   }),
@@ -1230,16 +1260,16 @@ export const VOICE_PAGE_CONFIGS: VoicePageConfig[] = [
     maximumSpeed: 1.25,
     engine: 'edge',
   }, {
-    intro: 'Pradeep is a male Bangla (Bangladesh) voice in the Konthora catalogue, served by the Edge engine, and is marked as recommended in the voice picker. It reads Bengali at a default speed of 1.0× (range 0.75×–1.25×).',
+    intro: 'Pradeep is the male counterpart to Nabanita among the Bengali voices: a male voice with a Bangla (Bangladesh) accent, served by the Edge engine and marked as recommended in the voice picker. It reads Bengali at a default speed of 1.0× (range 0.75×–1.25×) and is the male Bengali voice to reach for when Nabanita is already used as the first narrator.',
     useCases: [
-      'Bengali narration for videos, ads, and short-form social content.',
-      'Bengali e-learning lessons, course narration, and corporate training audio.',
-      'Reading Bengali scripts aloud to check pronunciation and pacing before sharing.',
+      'Male Bengali narration for podcasts, documentaries, and long-form video.',
+      'Second Bengali narrator for interviews, series, and multi-voice projects.',
+      'Corporate training and announcement audio read by a male Bengali voice.',
     ],
     related: ['bn-BD-NabanitaNeural', 'bn-IN-BashkarNeural', 'bn-IN-TanishaaNeural'],
     faqs: [
       { question: 'Is Pradeep a male Bengali voice?', answer: 'Yes. Pradeep is a male voice with a Bangla (Bangladesh) accent.' },
-      { question: 'Is Pradeep recommended in Konthora?', answer: 'Yes. Pradeep is flagged as recommended in the Konthora voice catalogue.' },
+      { question: 'Is Pradeep recommended in Konthora?', answer: 'Yes. Pradeep is flagged as recommended in the Konthora voice catalogue, alongside Nabanita.' },
       { question: 'What speed settings does Pradeep support?', answer: 'Pradeep supports speech from 0.75× to 1.25×, with a default of 1.0×.' },
     ],
   }),
@@ -1255,11 +1285,11 @@ export const VOICE_PAGE_CONFIGS: VoicePageConfig[] = [
     maximumSpeed: 1.25,
     engine: 'edge',
   }, {
-    intro: 'Bashkar is a male Bengali (India) voice in the Konthora catalogue, served by the Edge engine, and is marked as recommended in the voice picker. It reads Bengali at a default speed of 1.0× (range 0.75×–1.25×).',
+    intro: 'Bashkar is a male Bengali voice with a Bengali (India) accent — the India-accented Bengali option in the Konthora catalogue — served by the Edge engine and marked as recommended in the voice picker. It reads Bengali at a default speed of 1.0× (range 0.75×–1.25×).',
     useCases: [
-      'Bengali narration for videos, ads, and short-form social content.',
-      'Bengali e-learning lessons, course narration, and corporate training audio.',
-      'Reading Bengali scripts aloud to check pronunciation and pacing before sharing.',
+      'Bengali narration with an India accent for videos aimed at Indian audiences.',
+      'Bengali audiobooks and storytelling read by a male India-accented voice.',
+      'Comparing Bengali accents before choosing between the Bangladesh and India voices.',
     ],
     related: ['bn-BD-NabanitaNeural', 'bn-BD-PradeepNeural', 'bn-IN-TanishaaNeural'],
     faqs: [
@@ -1280,11 +1310,11 @@ export const VOICE_PAGE_CONFIGS: VoicePageConfig[] = [
     maximumSpeed: 1.25,
     engine: 'edge',
   }, {
-    intro: 'Tanishaa is a female Bengali (India) voice in the Konthora catalogue, served by the Edge engine, and is marked as recommended in the voice picker. It reads Bengali at a default speed of 1.0× (range 0.75×–1.25×).',
+    intro: 'Tanishaa is a female Bengali voice with a Bengali (India) accent, served by the Edge engine and marked as recommended in the voice picker. It reads Bengali at a default speed of 1.0× (range 0.75×–1.25×) and is the female India-accented counterpart to Bashkar for Bengali narration.',
     useCases: [
-      'Bengali narration for videos, ads, and short-form social content.',
-      'Bengali e-learning lessons, course narration, and corporate training audio.',
-      'Reading Bengali scripts aloud to check pronunciation and pacing before sharing.',
+      'Female Bengali narration with an India accent for YouTube and social video.',
+      'Bengali educational content and explainer audio for Indian audiences.',
+      'Second Bengali narrator for series that already use a Bangladesh-accented voice.',
     ],
     related: ['bn-BD-NabanitaNeural', 'bn-BD-PradeepNeural', 'bn-IN-BashkarNeural'],
     faqs: [
@@ -1330,16 +1360,16 @@ export const VOICE_PAGE_CONFIGS: VoicePageConfig[] = [
     maximumSpeed: 1.25,
     engine: 'edge',
   }, {
-    intro: 'Andrew is a male English (United States) voice in the Konthora catalogue, served by the Edge engine, and is marked as recommended in the voice picker. It reads English at a default speed of 1.0× (range 0.75×–1.25×).',
+    intro: 'Andrew is a male English (United States) voice served by the Edge engine, and one of the eight Edge voices flagged as recommended in the Konthora catalogue. It reads English at a default speed of 1.0× (range 0.75×–1.25×) and is the recommended male US voice in the picker when a male narrator is needed for video, podcast, or e-learning scripts.',
     useCases: [
-      'English narration for videos, ads, and short-form social content.',
-      'English e-learning lessons, course narration, and corporate training audio.',
-      'Reading English scripts aloud to check pronunciation and pacing before sharing.',
+      'Male US narration for YouTube explainers, product demos, and short social clips.',
+      'Podcast intros, ad reads, and long-form narration in American English.',
+      'E-learning and corporate training audio read by a recommended male voice.',
     ],
     related: ['en-US-AvaNeural', 'en-US-EmmaNeural', 'en-US-BrianNeural'],
     faqs: [
       { question: 'Is Andrew a male English voice?', answer: 'Yes. Andrew is a male voice with an English (United States) accent.' },
-      { question: 'Is Andrew recommended in Konthora?', answer: 'Yes. Andrew is flagged as recommended in the Konthora voice catalogue.' },
+      { question: 'Why is Andrew recommended in Konthora?', answer: 'Andrew is one of the eight Edge voices flagged as recommended in the Konthora voice catalogue, which signals the default male US English choice.' },
       { question: 'What speed settings does Andrew support?', answer: 'Andrew supports speech from 0.75× to 1.25×, with a default of 1.0×.' },
     ],
   }),
@@ -1580,15 +1610,15 @@ export const VOICE_PAGE_CONFIGS: VoicePageConfig[] = [
     maximumSpeed: 1.25,
     engine: 'edge',
   }, {
-    intro: 'Eric is a male English (United States) voice in the Konthora catalogue, served by the Edge engine. It reads English at speeds from 0.75× to 1.25× with a default of 1.0×, and is available whenever a English (United States) narrator is needed.',
+    intro: 'Eric is a male English (United States) voice served by the Edge engine. It reads English at a default speed of 1.0× (range 0.75×–1.25×) and is the Edge counterpart of the Kokoro Eric — same name and accent, different engine — so it is the direct comparison when you are choosing between the two engines for a male US narrator.',
     useCases: [
-      'English narration for videos, ads, and short-form social content.',
-      'English e-learning lessons, course narration, and corporate training audio.',
-      'Reading English scripts aloud to check pronunciation and pacing before sharing.',
+      'Male US narration for videos, ads, and short-form social content from the Edge engine.',
+      'Side-by-side engine comparison: the same script read by the Edge Eric and the Kokoro Eric.',
+      'E-learning lessons and corporate training audio in US English.',
     ],
     related: ['en-US-AvaNeural', 'en-US-AndrewNeural', 'en-US-EmmaNeural'],
     faqs: [
-      { question: 'Is Eric a male English voice?', answer: 'Yes. Eric is a male voice with an English (United States) accent.' },
+      { question: 'Is Eric a male English voice?', answer: 'Yes. Eric is a male voice with an English (United States) accent, served by the Edge engine.' },
       { question: 'Is Eric recommended in Konthora?', answer: 'No. Eric is part of the English set but is not flagged as recommended.' },
       { question: 'What speed settings does Eric support?', answer: 'Eric supports speech from 0.75× to 1.25×, with a default of 1.0×.' },
     ],
@@ -3432,4 +3462,144 @@ export function getRelatedVoices(voice: VoicePageConfig): VoicePageConfig[] {
 
 export function getLanguageVoicePages(language: string): VoicePageConfig[] {
   return VOICE_PAGE_CONFIGS.filter((v) => v.language === language);
+}
+
+/**
+ * Per-voice differentiation (P1 item 3, Nov 2026).
+ *
+ * The 88 Edge entries share one templated intro/use-case/FAQ shape per
+ * language, so same-language voice pages were near-identical (worst
+ * sentence-sharing 0.833). The helpers below derive genuinely per-voice
+ * sentences from catalogue data only — name, gender, accent, language,
+ * engine, recommended flag, position in the language/accent sets, and the
+ * related-voice set — so every page carries sentences no other page has.
+ * No tonal descriptors, reviews, or popularity claims are invented: every
+ * clause names a field that is in the catalogue for that voice.
+ */
+
+function engineLabel(voice: VoicePageConfig): string {
+  return voice.engine === 'edge' ? 'Edge' : 'Kokoro';
+}
+
+function genderWord(voice: VoicePageConfig): string {
+  return voice.gender === 'female' ? 'Female' : 'Male';
+}
+
+function articleFor(word: string): string {
+  return /^[aeiou]/i.test(word) ? 'an' : 'a';
+}
+
+function accentCount(voice: VoicePageConfig): number {
+  return VOICE_PAGE_CONFIGS.filter(
+    (v) => v.language === voice.language && v.accent === voice.accent
+  ).length;
+}
+
+/**
+ * Attribute differences between a voice and one of its related voices,
+ * as "X is … while Y is …" clauses. Empty when the two voices match on
+ * every compared attribute — the callers then say so honestly instead of
+ * inventing a difference.
+ */
+function attributeDifferenceClauses(
+  voice: VoicePageConfig,
+  other: VoicePageConfig
+): string[] {
+  const clauses: string[] = [];
+  if (voice.gender !== other.gender) {
+    clauses.push(
+      `${voice.shortName} is ${genderWord(voice).toLowerCase()} and ${other.shortName} is ${genderWord(other).toLowerCase()}`
+    );
+  }
+  if (voice.accent !== other.accent) {
+    clauses.push(
+      `${voice.shortName} has ${articleFor(voice.accent)} ${voice.accent} accent and ${other.shortName} has ${articleFor(other.accent)} ${other.accent} accent`
+    );
+  }
+  if (engineLabel(voice) !== engineLabel(other)) {
+    clauses.push(
+      `${voice.shortName} is served by the ${engineLabel(voice)} engine and ${other.shortName} by the ${engineLabel(other)} engine`
+    );
+  }
+  if (voice.recommended !== other.recommended) {
+    clauses.push(
+      `${voice.shortName} is ${voice.recommended ? 'flagged as recommended' : 'not flagged as recommended'} and ${other.shortName} is ${other.recommended ? 'flagged as recommended' : 'not flagged as recommended'}`
+    );
+  }
+  return clauses;
+}
+
+/**
+ * The "How {name} compares" sentences for a voice page: a best-for lead
+ * (assembled from this voice's own attributes), its position in the
+ * language and accent sets, and one sentence per related voice stating
+ * how that voice compares with this one.
+ */
+export function getVoiceComparison(voice: VoicePageConfig): string[] {
+  const languageLabel = getLanguageLabel(voice.language);
+  const languageCount = getLanguageVoicePages(voice.language).length;
+  const accentN = accentCount(voice);
+  const engine = engineLabel(voice);
+  const gender = genderWord(voice).toLowerCase();
+
+  const bestFor = voice.recommended
+    ? `As a recommended ${gender} ${languageLabel} voice served by the ${engine} engine, ${voice.shortName} is the first ${languageLabel} voice to try when you want ${languageLabel} narration without comparing voices first.`
+    : `As a ${gender} ${languageLabel} voice served by the ${engine} engine, ${voice.shortName} is worth comparing against the recommended ${languageLabel} voices before you commit to a narrator.`;
+
+  const position =
+    `${voice.shortName} is one of ${languageCount} ${languageLabel} voices in Konthora, ` +
+    `and one of ${accentN} voices with ${articleFor(voice.accent)} ${voice.accent} accent.`;
+
+  const relatedLines = getRelatedVoices(voice).map((rel) => {
+    const clauses = attributeDifferenceClauses(voice, rel);
+    if (clauses.length === 0) {
+      return (
+        `${rel.shortName} matches ${voice.shortName} on gender, accent, engine and recommendation status — the closest like-for-like alternative. ` +
+        `Listen to both previews and keep the sound you prefer.`
+      );
+    }
+    return (
+      `${rel.shortName} is ${articleFor(genderWord(rel).toLowerCase())} ${genderWord(rel).toLowerCase()} voice with ${articleFor(rel.accent)} ${rel.accent} accent, served by the ${engineLabel(rel)} engine. ` +
+      `Compared with ${voice.shortName}, it differs in ${clauses.length === 1 ? 'one way' : `${clauses.length} ways`}: ${clauses.join('; ')}.`
+    );
+  });
+
+  return [bestFor, position, ...relatedLines];
+}
+
+/**
+ * One FAQ per voice that answers how this voice differs from its first
+ * related voice, from the actual attribute differences. The question is
+ * unique per voice because it names both voices.
+ */
+export function getVoiceDifferenceFaq(voice: VoicePageConfig): VoicePageFaq {
+  const related = getRelatedVoices(voice)[0];
+  const clauses = attributeDifferenceClauses(voice, related);
+  // The language label disambiguates voices that share a name across
+  // languages (two Alexes, two Doras): without it two pages would carry
+  // the identical question "How is Alex different from Dora?".
+  const question = `How is ${voice.shortName} (${getLanguageLabel(voice.language)}) different from ${related.shortName}?`;
+  if (clauses.length === 0) {
+    return {
+      question,
+      answer:
+        `${voice.shortName} and ${related.shortName} match on gender, accent, engine and recommendation status, so the catalogue lists them as the closest like-for-like alternatives. ` +
+        `The difference is the voice itself — play both previews and keep the sound you prefer. ` +
+        `Both support the same ${voice.minimumSpeed}×–${voice.maximumSpeed}× speed range and export MP3 or WAV.`,
+    };
+  }
+  return {
+    question,
+    answer:
+      `${clauses.join('; ')}. ` +
+      `Both voices read ${getLanguageLabel(voice.language)} at ${voice.defaultSpeed}× by default, support ${voice.minimumSpeed}×–${voice.maximumSpeed}×, and export MP3 or WAV.`,
+  };
+}
+
+/**
+ * The full FAQ list a voice page renders (and its FAQPage JSON-LD):
+ * the catalogue FAQs plus the per-voice difference FAQ.
+ */
+export function getVoicePageFaqs(voice: VoicePageConfig): VoicePageFaq[] {
+  return [...voice.faqs, getVoiceDifferenceFaq(voice)];
 }

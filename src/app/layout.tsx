@@ -62,8 +62,8 @@ export const metadata: Metadata = {
 // answer engine had no entity markup to resolve "Konthora" against. Emitting it
 // site-wide makes the entity consistent everywhere it is crawled.
 //
-// The homepage also declares its own; a duplicate Organization node is harmless
-// and keeps that page self-describing.
+// This is the ONLY Organization block site-wide: no page may declare its own,
+// or the homepage (and any other page that does) emits a duplicate node.
 const organizationSchema = {
   ...constructOrganizationSchema(
     siteConfig.name,

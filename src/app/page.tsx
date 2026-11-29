@@ -3,7 +3,6 @@ import { Metadata } from 'next';
 import { constructMetadata } from '@/lib/metadata';
 import {
   constructSoftwareAppSchema,
-  constructOrganizationSchema,
   constructWebSiteSchema,
   constructSpeakableSchema,
 } from '@/lib/schema';
@@ -66,12 +65,6 @@ const homeFaqs: FAQItem[] = [
 ];
 
 export default function HomePage() {
-  const organizationSchema = constructOrganizationSchema(
-    siteConfig.name,
-    siteConfig.url,
-    `${siteConfig.url}/icon.png`,
-  );
-
   const websiteSchema = constructWebSiteSchema(
     siteConfig.name,
     siteConfig.url,
@@ -105,7 +98,6 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd schema={organizationSchema} />
       <JsonLd schema={websiteSchema} />
       <JsonLd schema={webAppSchema} />
       <JsonLd schema={faqSchema} />

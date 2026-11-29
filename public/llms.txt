@@ -1,13 +1,14 @@
 # Konthora
 
 > Konthora is a browser-based AI audio studio. It converts text into natural
-> speech with 41 neural voices across 6 languages, and converts audio and video
+> speech with 129 neural voices across 7 languages (41 Kokoro, 88 Edge), and converts audio and video
 > into transcripts with sentence, paragraph, or word-level timestamps.
-> Everything runs through a FastAPI backend that models are served from locally.
+> Everything runs through a FastAPI backend: the Kokoro model is served locally,
+> and 88 additional Microsoft Edge voices are served through Microsoft's endpoint.
 
 ## Tools
 
-- [Text to Speech](https://konthora.dev.bd/text-to-speech): Convert up to 2,000 characters of text to MP3 or WAV. Adjustable speed (0.75x–1.25x), configurable sentence and paragraph pauses, optional text normalization. 41 voices, 6 languages (English, Hindi, Spanish, French, Italian, Portuguese).
+- [Text to Speech](https://konthora.dev.bd/text-to-speech): Convert up to 2,000 characters of text to MP3 or WAV. Adjustable speed (0.75x–1.25x), configurable sentence and paragraph pauses, optional text normalization. 129 voices, 7 languages (English, Bengali, Hindi, Spanish, French, Italian, Portuguese).
 - [Audio to Text](https://konthora.dev.bd/audio-to-text): Upload audio or video up to 100 MB / 10 minutes. Choose sentence, paragraph, or word-level timestamps. Export as TXT, SRT, VTT, or JSON.
 - [MP3 to Text](https://konthora.dev.bd/mp3-to-text): MP3-specific transcription entry point.
 - [Video to Text](https://konthora.dev.bd/video-to-text): Transcribe MP4, WebM, and MOV files.
@@ -20,6 +21,9 @@
 - [British English Voices](https://konthora.dev.bd/voices/british-english-voices)
 
 Each individual voice has a page at `/voices/{slug}` with specifications and supported speeds.
+
+Bengali voices: Nabanita, Pradeep, Bashkar, Tanishaa — all four are served by
+the Edge engine; see [Bengali voices](https://konthora.dev.bd/text-to-speech/bengali).
 
 ## Reference and guides
 
@@ -81,6 +85,7 @@ the use case, and how to handle media longer than the 10-minute limit.
 
 Each language page lists the voices available in that language.
 
+- [Bengali voices](https://konthora.dev.bd/text-to-speech/bengali)
 - [Hindi voices](https://konthora.dev.bd/text-to-speech/hindi)
 - [Spanish voices](https://konthora.dev.bd/text-to-speech/spanish)
 - [French voices](https://konthora.dev.bd/text-to-speech/french)
@@ -93,6 +98,7 @@ Each language page lists the voices available in that language.
 - Text limit: 2,000 characters per synthesis job.
 - Upload limit: 100 MB and 10 minutes per transcription job.
 - Accepted upload formats: MP3, WAV, M4A, AAC, MP4, WebM, MOV.
+- Rate limits: 30 text-to-speech jobs per hour, 15 transcription jobs per hour.
 - Output formats: MP3, WAV (speech); TXT, SRT, VTT, JSON (transcripts).
 - Transcription language support: English.
 - Privacy: scripts are processed in memory and wiped after synthesis. Uploaded

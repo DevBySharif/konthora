@@ -23,6 +23,12 @@ The application launches with:
 > the `backend/` files to the Space repository (Hub commit API); the Space
 > rebuilds on push. There is no CI: run the frontend and backend test suites
 > locally before pushing.
+>
+> **llms.txt freshness:** whenever the voice catalogue changes
+> (`src/config/voices.ts`), regenerate `public/llms.txt` and
+> `public/llms-full.txt` from `getAllVoices()` before pushing —
+> `tests/frontend/llmsFiles.test.mjs` fails if the files drift from the
+> catalogue (generator: `~/workspace/konthora-p1-fix-round/generate-llms.mjs`).
 
 ---
 

@@ -27,7 +27,7 @@ const RECENTLY_UPDATED: Record<string, string> = {
   '/text-to-speech': '2026-11-14',
   '/text-to-speech/spanish': '2026-11-14',
   '/text-to-speech/hindi': '2026-11-14',
-  '/text-to-speech/bengali': '2026-11-27',
+  '/text-to-speech/bengali': '2026-11-28',
   '/text-to-speech/french': '2026-11-14',
   '/text-to-speech/italian': '2026-11-14',
   '/text-to-speech/portuguese': '2026-11-14',
@@ -68,7 +68,7 @@ const RECENTLY_UPDATED: Record<string, string> = {
   '/ai-voice-sounds-robotic': '2026-10-01',
 
   // Editorial guides added Nov 2026 (traffic push).
-  '/guides/bengali-voiceover-for-youtube': '2026-11-27',
+  '/guides/bengali-voiceover-for-youtube': '2026-11-28',
   '/guides/kokoro-vs-edge': '2026-11-27',
   '/guides/podcast-transcription': '2026-11-27',
 };

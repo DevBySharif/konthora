@@ -10,6 +10,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { FAQ, FAQItem } from '@/components/ui/FAQ';
 import { AdPlaceholder } from '@/components/ui/AdPlaceholder';
 import { TtsWorkspaceWithPreset } from '@/components/tools/TtsWorkspaceWithPreset';
+import { TryBanglaSampleButton } from './TryBanglaSampleButton';
 import { InfoSection, StepsSection, CrossLinks, InfoCard } from '@/components/tools/ToolInfoSections';
 import { JsonLd } from '@/components/JsonLd';
 import { siteConfig } from '@/config/site';
@@ -23,6 +24,16 @@ export const metadata: Metadata = constructMetadata({
   path: '/text-to-speech/bengali',
   languages: TTS_LANGUAGE_ALTERNATES,
 });
+
+/**
+ * The Bangla paragraph the sample section shows and the try button loads
+ * into the workspace. Written as spoken Bangla, not translated English:
+ * short sentences, one idea each, and MP3 kept in Latin script the way a
+ * Bangladeshi creator would actually write it. Well under the 2,000
+ * character job limit, so it generates in a single job.
+ */
+const BANGLA_SAMPLE_TEXT =
+  'কণ্ঠোরায় আপনাকে স্বাগতম। বাংলা লেখা থেকে এখন প্রাকৃতিক শোনানো ভয়েসওভার বানানো যায়, কোনো অ্যাকাউন্ট ছাড়াই। নবনীতা বা প্রদীপ — পছন্দের ভয়েসটি বেছে নিন, গতি ঠিক করুন, আর এক ক্লিকেই অডিও তৈরি করে MP3 হিসেবে ডাউনলোড করুন।';
 
 export default function BengaliTtsPage() {
   const pageUrl = `${siteConfig.url}/text-to-speech/bengali`;
@@ -82,6 +93,21 @@ export default function BengaliTtsPage() {
       question: 'What should I do with a script longer than 2,000 characters?',
       answer:
         'Split the script at sentence ends, keep the same voice and speed for every part, and join the MP3s in your editor. A five-minute voiceover is several jobs, and a part that ends mid-sentence produces a voiceover that rushes the join.',
+    },
+    {
+      question: 'এক ঘণ্টায় কতগুলো বাংলা ভয়েসওভার বানানো যায়?',
+      answer:
+        'প্রতি ঘণ্টায় ৩০টি পর্যন্ত। প্রতিটি কাজে সর্বোচ্চ ২,০০০ অক্ষর লেখা যায়, তাই লম্বা স্ক্রিপ্ট ভাগ করে নিন — একই ভয়েস আর একই গতি রাখলে জোড়াগুলো শোনা যায় না।',
+    },
+    {
+      question: 'বাংলা ভয়েসগুলো হঠাৎ পিকার থেকে উধাও হয়ে গেলে কী করব?',
+      answer:
+        'কিছুক্ষণ অপেক্ষা করে পেজটি রিলোড করুন। বাংলা ভয়েসগুলো Edge ইঞ্জিন থেকে আসে, তাই মাইক্রোসফটের সার্ভারের সঙ্গে সংযোগ ছিন্ন হলে সেগুলো সাময়িকভাবে দেখা যায় না। বাংলার কোনো Kokoro ভয়েস নেই, তাই অপেক্ষা করাই একমাত্র উপায় — ভয়েসগুলো সাধারণত কয়েক মিনিটের মধ্যেই ফিরে আসে।',
+    },
+    {
+      question: 'বাংলা স্ক্রিপ্ট লিখতে গিয়ে কোন ভুলটা সবচেয়ে বেশি হয়?',
+      answer:
+        'রোমান হরফে বাংলা লেখা — অর্থাৎ ব্যাংলিশ। ভয়েসগুলো বাংলা হরফের জন্য তৈরি, তাই স্ক্রিপ্ট সবসময় বাংলা হরফে লিখুন। আর বাক্য ছোট রাখুন: এক বাক্যে একটাই ভাব থাকলে ভয়েসওভার অনেক বেশি প্রাকৃতিক শোনায়।',
     },
   ];
 
@@ -172,6 +198,26 @@ export default function BengaliTtsPage() {
           />
           <TtsWorkspaceWithPreset />
           <AdPlaceholder />
+        </Container>
+      </Section>
+
+      {/* ── Try a Bangla sample ── */}
+      <Section aria-labelledby="bangla-sample-heading">
+        <Container>
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl" id="bangla-sample-heading">
+              বাংলায় শুনে দেখুন
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              New to Bangla voiceover? Start here. The paragraph below is written the way people actually speak — one click loads it into the workspace above, switched to a Bengali voice, so you can hear what a finished voiceover sounds like before you write your own script.
+            </p>
+            <blockquote className="mt-6 rounded-2xl border border-border/70 bg-card p-6 shadow-card">
+              <p className="text-lg leading-relaxed text-foreground">{BANGLA_SAMPLE_TEXT}</p>
+            </blockquote>
+            <div className="mt-6">
+              <TryBanglaSampleButton sample={BANGLA_SAMPLE_TEXT} />
+            </div>
+          </div>
         </Container>
       </Section>
 

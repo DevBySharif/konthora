@@ -16,6 +16,9 @@ import {
   getRelatedVoices,
   getLanguagePage,
   getVoiceUrl,
+  getVoiceSampleText,
+  getVoiceComparison,
+  getVoicePageFaqs,
 } from '@/config/voices';
 import { VoicePagePreview } from '@/components/tools/VoicePagePreview';
 import {
@@ -60,6 +63,12 @@ export default async function VoicePage({ params }: VoicePageProps) {
   const pageUrl = `${siteConfig.url}${getVoiceUrl(voice.slug)}`;
   const related = getRelatedVoices(voice);
   const languagePage = getLanguagePage(voice.language);
+  // The rendered FAQ list is the catalogue FAQs plus the per-voice
+  // difference FAQ (getVoiceDifferenceFaq); the FAQPage JSON-LD below is
+  // built from this same list so schema and visible content never drift.
+  const pageFaqs = getVoicePageFaqs(voice);
+  const sampleText = getVoiceSampleText(voice);
+  const comparison = getVoiceComparison(voice);
   // The "Generate with this voice" and "Open this voice in the TTS Studio"
   // links carry a voice query so the studio opens with this voice
   // pre-selected (TtsWorkspaceWithPreset reads the parameter). The link
@@ -97,7 +106,7 @@ export default async function VoicePage({ params }: VoicePageProps) {
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: voice.faqs.map((f) => ({
+    mainEntity: pageFaqs.map((f) => ({
       '@type': 'Question',
       name: f.question,
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
@@ -284,6 +293,41 @@ export default async function VoicePage({ params }: VoicePageProps) {
 
             <hr className="border-border/40" />
 
+            {/* ── Sample script ── */}
+            <section aria-labelledby="voice-sample-heading">
+              <h2 id="voice-sample-heading" className="text-2xl font-bold text-foreground mb-5">
+                Sample script for {voice.shortName}
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Hear {voice.shortName} read the demo text the workspace uses for {languageLabel(voice.language)}. Open the studio with {voice.shortName} pre-selected and use the sample button to load this same text.
+              </p>
+              <blockquote className="rounded-2xl border border-border/70 bg-card p-5 text-foreground leading-relaxed">
+                {sampleText}
+              </blockquote>
+              <p className="mt-4">
+                <Link href={generateSlug} className="inline-flex items-center gap-1 text-primary hover:underline">
+                  Try this sample with {voice.shortName}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </p>
+            </section>
+
+            <hr className="border-border/40" />
+
+            {/* ── How this voice compares ── */}
+            <section aria-labelledby="voice-compare-heading">
+              <h2 id="voice-compare-heading" className="text-2xl font-bold text-foreground mb-5">
+                How {voice.shortName} compares
+              </h2>
+              <div className="space-y-4 text-muted-foreground leading-relaxed">
+                {comparison.map((line) => (
+                  <p key={line.slice(0, 48)}>{line}</p>
+                ))}
+              </div>
+            </section>
+
+            <hr className="border-border/40" />
+
             {/* ── Speed note ── */}
             <section aria-labelledby="voice-speed-heading" className="flex gap-4 items-start bg-secondary/10 p-5 rounded-lg border border-border/70">
               <Gauge className="h-6 w-6 text-primary shrink-0 mt-0.5" aria-hidden="true" />
@@ -380,7 +424,7 @@ export default async function VoicePage({ params }: VoicePageProps) {
               Answers to common questions about {voice.shortName} and {languageLabel(voice.language)} text to speech.
             </p>
           </div>
-          <FAQ items={voice.faqs} />
+          <FAQ items={pageFaqs} />
         </Container>
       </Section>
     </>
